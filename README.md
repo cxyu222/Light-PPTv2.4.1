@@ -4,7 +4,7 @@
 
 ![轻PPT 主界面](docs/screenshot-main.png)
 
-作者：cxyu222 · 项目地址：<https://github.com/cxyu222/LIGHT-PPT.git>
+作者：cxyu222 · 项目地址：<https://github.com/cxyu222/Light-PPTv2.4.1.git>
 
 **轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：便携版是单文件 EXE，体积约 400 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心；2.4 版本加入简体中文 / English 双语界面与 Windows 安装包；2.4.1 版本让安装程序自动检测并安装 .NET Framework 4.8**。本次 2.4.1 增强版加入 **Windows 7 / 8.1 兼容、21 种分类形状库和更紧凑的顶部菜单布局**；后续增强版再加入 **9 种对象动画、关于 / 更新入口和带步数提示的撤销 / 重做**。
 
