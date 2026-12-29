@@ -1,1 +1,1 @@
-93e8ca9af702caf24fc3ff6cd156497d6979502896c06292469184d04f64ce1a  LightPPT-Setup-2.4.1.exe
+ebf88bcb8b5082717e6dba88b2ad70ee11886009d7546aac0eccacb7a18e29b2  LightPPT-Setup-2.4.1.exe
