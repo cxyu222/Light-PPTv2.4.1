@@ -6,7 +6,7 @@
 
 作者：cxyu222 · 项目地址：<https://github.com/cxyu222/LIGHT-PPT.git>
 
-**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：便携版是单文件 EXE，体积约 470 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心；2.4 版本加入简体中文 / English 双语界面与 Windows 安装包；2.4.1 版本让安装程序自动检测并安装 .NET Framework 4.8**。本次 2.4.1 增强版加入 **Windows 7 / 8.1 兼容、39 种分类形状库、任意角度对象旋转、复杂动画与延迟 / 重复、文字效果与艺术字，以及公式 / OLE / 3D 兼容**；同时保留 **关于 / 更新入口、带步数提示的撤销 / 重做、WPS 图片背景导入、旧版 `.ppt` 自动兼容转换、组合对象展开、SmartArt 还原和原生图表导入**。
+**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：便携版是单文件 EXE，体积约 535 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心；2.4 版本加入简体中文 / English 双语界面与 Windows 安装包；2.4.1 版本让安装程序自动检测并安装 .NET Framework 4.8**。本次 2.4.1 增强版加入 **Windows 7 / 8.1 兼容、39 种分类形状库、任意角度对象旋转、复杂动画与延迟 / 重复、文字效果与艺术字，以及公式 / OLE / 3D 兼容，并加入 DeepSeek API 驱动的 AI 帮我做 PPT（自带 API Key，无需服务器）**；同时保留 **关于 / 更新入口、带步数提示的撤销 / 重做、WPS 图片背景导入、旧版 `.ppt` 自动兼容转换、组合对象展开、SmartArt 还原和原生图表导入**。
 
 ## 下载与安装
 
@@ -26,6 +26,21 @@
 - “更新”按钮只打开项目页面，不会在后台自动下载或安装新版本。
 
 ![轻PPT 关于窗口](docs/screenshot-about.png)
+
+### AI 帮我做 PPT（DeepSeek）
+
+- 顶部工具栏“AI/对象”菜单 → “AI 帮我做 PPT（DeepSeek）”，打开独立的 AI 工作台。
+- **自带 Key、无需服务器**：用户填写自己的 DeepSeek API Key；Key 用 Windows DPAPI 加密保存到本机，不写入 `.pptx`、不写入 `settings.ini`，也不会上传到 LightPPT 服务器（程序没有服务器）。
+- 目前只接入 DeepSeek API，暂不提供其他模型厂商或自定义 Base URL 的设置；支持 DeepSeek Flash（推荐）和 DeepSeek V4 Pro，提供“深度思考”开关；默认关闭思考以缩短等待时间。
+- 流程：填写需求 → 选择页数、视觉风格、是否允许图表 → 生成可编辑大纲 → 确认后生成正文 → 预览每一页 → 可单独重写某一页 → 应用到新文稿或插入当前文稿。
+- 生成的页面由轻PPT原生文本、形状和图表构成，复用模板中心的 6 套视觉风格；保存后仍可在轻PPT / WPS / PowerPoint 编辑。单页图表使用现有原生柱形 / 条形 / 折线 / 饼图。
+- AI 只生成文案和图表，不生成图片、表格、公式或 OLE；不会自动读取或上传当前文稿。
+- 网络、Key 无效、余额不足、限流、超时、输出截断或 JSON 无效时会提示，当前文稿不受影响。
+- 需要联网和有效的 DeepSeek 账户；可在 DeepSeek 平台创建 API Key。模型、接口和计费以 DeepSeek 当前提供的为准。
+- 生成内容可能有误，请核对事实、数字和来源后再使用。
+- 插入当前文稿支持撤销；应用为新文稿按新建文档处理，会先提示保存当前更改。
+
+![AI 工作台](docs/screenshot-ai.png)
 
 ### WPS 与旧版 PowerPoint 兼容
 
@@ -80,7 +95,7 @@
 - 语言优先使用安装时或上一次在轻PPT中保存的选择；没有设置时跟随 Windows 显示语言：中文系统使用简体中文，其他系统使用 English。
 - 设置保存在 `%LOCALAPPDATA%\LightPPT\settings.ini` 中，格式为 `language=zh-CN` 或 `language=en-US`。
 - 切换语言前会提示需要重新启动轻PPT；当前文稿如果有未保存修改，会先保存（必要时弹出另存为），然后保存语言设置、自动重启并重新打开当前文件。
-- 英文翻译覆盖主界面、属性 / 动画面板、模板中心、图表编辑器、媒体预览、放映提示、文件对话框标题 / 过滤器和错误提示。界面文案翻译表位于源码的 `assets/lang-en.tsv`，共 380 条中文源文案；Windows 文件对话框自身的按钮仍由系统语言决定。
+- 英文翻译覆盖主界面、属性 / 动画面板、模板中心、图表编辑器、媒体预览、放映提示、文件对话框标题 / 过滤器和错误提示。界面文案翻译表位于源码的 `assets/lang-en.tsv`，共 386 条中文源文案；Windows 文件对话框自身的按钮仍由系统语言决定。
 - 中文是源语言；新增界面文案时只需在代码中用 `L.T("中文文案")` 包裹，并在英文表中补充对应翻译。已经确认要固定英文的地方可以使用 `L.T("中文", "English")`。
 
 ### Windows 安装包
@@ -258,6 +273,7 @@
 8. 点击媒体对象（或直接在工具栏插视频 / 音频）后，可在“属性”页签设置自动播放、循环播放，或点击“预览播放”。
 9. 点击“保存”或“另存为”生成 `.pptx`；点击右上角“▶ 放映”从当前页开始预览。
 10. 顶部语言下拉框可以切换“简体中文 / English”；切换前会保存当前文稿并重启轻PPT。
+11. 点击“AI/对象” → “AI 帮我做 PPT（DeepSeek）”，填写自己的 DeepSeek API Key 后，可按“需求 → 大纲 → 正文 → 预览 → 应用”的流程生成可编辑演示文稿。
 
 ## 快捷键
 
@@ -370,10 +386,11 @@
 - 表格回退测试：示例表格通过 WPS 导出为静态图片，嵌入的原生图表继续作为可编辑图表打开，并给出静态图片提示；图表保存后再次打开数据仍可恢复。
 - 同一流程对视频文件往返后，视频字节、`AutoPlay` / `Loop` 和封面仍然保留。
 - 使用 WPS COM 打开 2.2 导出的高级探针：能读取页面切换（`EntryEffect`）和 3 条主动画，其中包括动作路径效果。
-- 使用程序内置自测（`--selftest`）验证“保存 → 打开 → 再保存 → 再打开”，并额外生成删除页内 `p:extLst` 的副本，验证原生时间线与 customXml 回退；同时覆盖自动 / 与上一动画同时触发、动作路径和页面切换。
+- 使用程序内置自测（`--selftest`）验证“保存 → 打开 → 再保存 → 再打开”，并额外生成删除页内 `p:extLst` 的副本，验证原生时间线与 customXml 回退；同时覆盖自动 / 与上一动画同时触发、动作路径和页面切换；AI 大纲 / 正文解析、版式生成、图表和 `.pptx` 往返也纳入自测。
 - 使用无窗口 PowerShell 探针验证：页面切换完成前不启动动画、与上一动画同时的动画并发执行、动作路径播放结束后对象位置为路径终点。
+- AI 探针使用本地 mock DeepSeek 服务验证：`/models` 连接测试、`/chat/completions` 请求、大纲解析、正文解析、单页重写解析、AI 版式生成、原生图表生成、DPAPI Key 存取 / 清除；AI UI 探针验证大纲 → 正文 → 预览 → 应用按钮的完整流程。真实 DeepSeek Key 未随源码包提供，正式使用需要用户自己的 Key。
 - 使用无窗口检查确认主窗口工具栏已出现“模板”按钮；模板中心可以构造，生成 6 个主题列表项、6 个预览子项；内置自测进一步验证 6 套主题 × 5 页模板的生成、对象数量和克隆。
-- 使用 `tests/validate_l10n.py` 检查英文文案表：380 / 380 条完整、键顺序一致、无空白值、无残留中文，`{0}` / `{1}` / `{2}` 占位符数量一致。
+- 使用 `tests/validate_l10n.py` 检查英文文案表：386 / 386 条完整、键顺序一致、无空白值、无残留中文，`{0}` / `{1}` / `{2}` 占位符数量一致。
 - 使用无窗口 WPF 检查验证中英文主窗口、模板中心和安装器界面的标题、按钮、主题列表项和语言下拉切换；英文界面中对象动画显示 `Fade Out`、页面切换显示 `Fade`。
 - 形状库测试：39 种形状在自测中全部按各自的 OOXML 预设名称往返成功；无窗口 UI 检查确认“形状”画廊包含 39 个形状项、选择/文本两个顶层工具按钮、四个分类标题，以及选中六边形后的工具状态和按钮高亮。
 - 布局检查：主窗口在 900×500、976×672、1200×700 和 1380×816 窗口尺寸下均可布局；窗口宽度低于 1200 时隐藏品牌文字并缩短标题，“更新”和“关于”在 900×500 下仍位于窗口内；安装器在 450 px 高度下主体滚动条生效。
@@ -429,7 +446,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -SkipA
 .\dist\LightPPT.exe --selftest .\tests\out
 ```
 
-自测会生成 `selftest.pptx`、`selftest-roundtrip.pptx`、`selftest-video.pptx`、`selftest-advanced.pptx`、`selftest-noext.pptx`、`selftest-shapes.pptx`、`selftest-animations.pptx` 和 `selftest-report.txt`；退出码为 0 表示通过。除扩展区往返外，自测还会检查标准 `p:timing`、媒体标记 / 关系、时间节点 ID 唯一性、页面特效辅助形状、视频的自动播放 / 循环计时，以及：
+自测会生成 `selftest.pptx`、`selftest-roundtrip.pptx`、`selftest-video.pptx`、`selftest-advanced.pptx`、`selftest-noext.pptx`、`selftest-shapes.pptx`、`selftest-animations.pptx`、`selftest-ai.pptx` 和 `selftest-report.txt`；退出码为 0 表示通过。除扩展区往返外，自测还会检查标准 `p:timing`、媒体标记 / 关系、时间节点 ID 唯一性、页面特效辅助形状、视频的自动播放 / 循环计时，以及：
 
 - 删除页内 `p:extLst`（模拟 WPS 保存行为）后动画、页面特效和图表数据是否从原生节点与 customXml 回退恢复；
 - “与上一动画同时”触发、动作路径和页面切换的导出 / 导入；
@@ -438,7 +455,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -SkipA
 - 形状、组合和图片的任意角度旋转，以及描边 / 阴影 / 3D 文字效果的保存 / 重新打开；
 - 图片背景的保存 / 重新打开，以及标准 `p:bg/a:blipFill` 的写出；
 - 模板中心 6 套主题、每套 5 张页面的生成与可编辑对象克隆；
-- 英文界面翻译表是否成功嵌入并可加载（380 条），以及语言枚举和查询是否正常。
+- 英文界面翻译表是否成功嵌入并可加载（386 条），以及语言枚举和查询是否正常；
+- AI 大纲 / 正文解析、版式生成、原生图表和 `.pptx` 往返。
 
 界面翻译完整性可以另外用 Python 3 检查：
 
@@ -449,7 +467,7 @@ python .\tests\validate_l10n.py
 
 `validate_l10n.py` 会检查键是否一一对应且顺序一致、翻译是否为空、是否残留中文、`{0}` / `{1}` / `{2}` 占位符数量是否一致。
 
-需要检查组合对象、SmartArt、原生图表和组合动画展开时，可运行 `tests\native_object_probe.ps1`；需要检查 WordArt、3D、OLE 和未知预设形状回退以及公式 / OLE 静态创建时，可运行 `tests\object_fallback_probe.ps1`（需要先构建 `dist\LightPPT.exe`，后者还需要本机 WPS 或 PowerPoint）。正常使用无需运行：
+需要检查组合对象、SmartArt、原生图表和组合动画展开时，可运行 `tests\native_object_probe.ps1`；需要检查 WordArt、3D、OLE 和未知预设形状回退以及公式 / OLE 静态创建时，可运行 `tests\object_fallback_probe.ps1`；需要检查 AI 解析、版式和 Key 存储时，可运行 `tests\ai_probe.ps1`（不传 `-MockPort` 时只做离线检查）；需要检查 AI 工作台交互时，可运行 `tests\ai_ui_probe.ps1`，并先为它启动 `tests\ai_mock_server.py`。以上脚本需要先构建 `dist\LightPPT.exe`，元素回退脚本还需要本机 WPS 或 PowerPoint。正常使用无需运行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\tests\native_object_probe.ps1
@@ -487,6 +505,7 @@ LightPPT/
 │     ├─ screenshot-main.png
 │     ├─ screenshot-about.png
 │     ├─ screenshot-shapes.png
+│     ├─ screenshot-ai.png
 │     ├─ screenshot-fireworks.png
 │     ├─ screenshot-chart-editor.png
 │     ├─ preview-export.png
@@ -511,6 +530,16 @@ LightPPT/
 │  ├─ AppInfo.cs                作者、项目地址、版本和更新链接
 │  ├─ AboutWindow.cs            关于窗口（版本 / 作者 / 更新）
 │  ├─ MainWindow.cs             主窗口、文件操作、撤销重做、快捷键、媒体 / 图表 / 模板 / 形状库 / 公式与对象入口
+│  ├─ MainWindow.Ai.cs          AI 工作台入口、应用 / 插入结果
+│  ├─ AiModels.cs               AI 大纲 / 正文 / 图表 DTO
+│  ├─ AiJson.cs                 受约束 JSON 解析与校验辅助
+│  ├─ AiCredentialStore.cs      DeepSeek API Key 的 DPAPI 加密存储
+│  ├─ DeepSeekClient.cs         DeepSeek API 请求、错误处理和连接测试
+│  ├─ AiPromptBuilder.cs        大纲 / 正文 / 单页提示词
+│  ├─ AiDeckParser.cs           大纲、正文和单页 JSON 解析
+│  ├─ AiDeckService.cs          两阶段 AI 生成流程
+│  ├─ AiDeckBuilder.cs          AI 内容到可编辑幻灯片的版式生成
+│  ├─ AiWorkspaceWindow.cs      AI 工作台、预览和单页重写
 │  ├─ MainWindow.Slides.cs      幻灯片列表与页面管理
 │  ├─ MainWindow.Inspector.cs   属性 / 动画面板与格式设置
 │  ├─ MainWindow.TemplateCenter.cs 模板中心打开与新建流程
@@ -524,7 +553,7 @@ LightPPT/
 │  ├─ SlideshowWindow.cs        全屏放映、页面切换、动画时间线、翻页
 │  ├─ Localization.cs           双语查询、语言检测与设置存储
 │  ├─ Ui.cs                     样式、矢量图标、形状图标、颜色选择器
-│  ├─ SelfTest.cs               内置往返自测（含 39 种形状、新增对象动画、文字效果和图片背景）
+│  ├─ SelfTest.cs               内置往返自测（含 39 种形状、新增对象动画、文字效果、图片背景和 AI 版式）
 │  └─ AssemblyInfo.cs
 ├─ installer/
 │  ├─ SetupProgram.cs           参数解析与安装 / 卸载入口
@@ -544,6 +573,7 @@ LightPPT/
 │  ├─ screenshot-main.png       程序界面截图
 │  ├─ screenshot-about.png      关于窗口截图
 │  ├─ screenshot-shapes.png     分类形状库截图
+│  ├─ screenshot-ai.png         AI 工作台截图
 │  ├─ screenshot-fireworks.png  全屏烟花放映截图
 │  ├─ screenshot-chart-editor.png 图表编辑器截图
 │  ├─ preview-export.png        WPS 渲染的导出预览
@@ -563,9 +593,12 @@ LightPPT/
 │  ├─ l10n-keys-all.tsv         当前界面中文键清单
 │  ├─ validate_sample_deck.py   python-pptx 读取校验脚本
 │  ├─ validate_native_pptx.py   原生时间线 / 媒体结构校验脚本
+│  ├─ ai_mock_server.py         本地 DeepSeek 兼容 mock 服务（仅开发测试）
+│  ├─ ai_probe.ps1              AI 解析 / 版式 / Key 存储 / mock 网络探针
+│  ├─ ai_ui_probe.ps1           AI 工作台大纲 / 正文 / 预览流程探针
 │  ├─ show_window_probe.ps1     无窗口放映调度探针
 │  ├─ animation_probe.ps1       新增对象动画的本地放映探针
-│  ├─ ui_probe.ps1              关于窗口、工具栏和撤销 / 重做检查
+│  ├─ ui_probe.ps1              关于窗口、工具栏、AI 窗口和撤销 / 重做检查
 │  ├─ docs_screenshot_probe.ps1 文档截图生成探针
 │  ├─ docs_shape_gallery_probe.ps1 分类形状画廊截图生成探针
 │  ├─ wps_compat_probe.ps1      WPS 格式生成、转换与兼容打开探针
@@ -593,6 +626,7 @@ LightPPT/
 - 每个页面特效会生成数量不等的 `LPPFX` 辅助形状，`.pptx` 体积会随特效数量和时长增加。
 - 本机没有安装 Microsoft PowerPoint，PowerPoint 侧尚未进行实际点击验收；WPS Office 12.1 已完成 COM 读取、旧版放映状态探测和 WPS 保存 → 轻PPT重新打开往返验证。
 - 只支持单对象选择和编辑，不支持框选、多选、复制 / 粘贴对象或幻灯片拖拽排序。
+- AI 功能需要联网和用户自己的 DeepSeek API Key；程序不内置官方 Key，也不需要 LightPPT 服务器。AI 生成内容可能有误，需人工核对；不会生成图片、表格、公式或 OLE，也不能自动读取当前文稿。应用为新文稿按新建文档处理，插入当前文稿可撤销。
 - 应用内不支持重新组合、动作按钮和演讲者备注；组合、表格和 SmartArt 可从 PowerPoint / WPS 文件导入，但组合会展开、复杂 SmartArt / 表格会转为静态图片。页面切换支持常见效果，但不支持自动换片时间和切换音效。静态图片回退会以只读方式短暂启动本机 WPS / PowerPoint。对象旋转、基础文字效果、公式和 OLE 的创建 / 打开范围为原生值与静态回退，见上。
 - 文本对象只支持一种统一文本样式。
 - 不把 PowerPoint 模板（`.potx` / `.thmx`）作为模板来新建，也不支持主题字体或主题色编辑；`.potx` 可通过打开对话框读取为普通演示文稿副本，模板中心只提供内置的可编辑版式，不会修改母版或主题。
